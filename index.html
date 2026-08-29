@@ -7,31 +7,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Product+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- 1. Cargar Tailwind PRIMERO -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- 2. Configurar Tailwind DESPUÉS -->
   <script>
-    tailwind = {
-      config: {
-        darkMode: "class",
-        theme: {
-          extend: {
-            colors: {
-              paper: "#f6f3ee",
-              ink: "#1f1b16",
-              ember: "#b13f24",
-              pine: "#0f5b47",
-              ocean: "#1c4f91",
-              amber: "#9a5a12"
-            },
-            boxShadow: {
-              float: "0 8px 24px -12px rgba(31,27,22,0.25)"
-            }
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            paper: "#f6f3ee",
+            ink: "#1f1b16",
+            ember: "#b13f24",
+            pine: "#0f5b47",
+            ocean: "#1c4f91",
+            amber: "#9a5a12"
+          },
+          boxShadow: {
+            float: "0 8px 24px -12px rgba(31,27,22,0.25)"
           }
         }
       }
     };
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-paper text-ink font-['Product_Sans'] dark:bg-zinc-950 dark:text-zinc-100">
+<body class="bg-white text-zinc-900 font-['Product_Sans'] dark:bg-zinc-950 dark:text-zinc-100">
   <div class="min-h-screen md:flex">
     <aside class="md:fixed md:inset-y-0 md:left-0 md:w-72 bg-gradient-to-b from-amber-100 via-orange-50 to-rose-100 dark:from-zinc-900 dark:via-zinc-900 dark:to-zinc-800 border-b md:border-b-0 md:border-r border-amber-200 dark:border-zinc-700 z-30">
       <div class="px-5 py-4 border-b border-amber-200 dark:border-zinc-700">
@@ -51,15 +53,16 @@
     </aside>
 
     <div class="flex-1 md:ml-72">
-      <header class="sticky top-0 z-20 backdrop-blur border-b border-amber-200/70 dark:border-zinc-700/80 bg-paper/80 dark:bg-zinc-950/80">
+      <header class="sticky top-0 z-20 backdrop-blur border-b border-amber-200/70 dark:border-zinc-700/80 bg-white/80 dark:bg-zinc-950/80">
         <div class="px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
           <div>
             <p class="text-xs uppercase tracking-[0.25em] text-amber-700 dark:text-amber-300">Control interno</p>
             <p class="text-sm text-zinc-700 dark:text-zinc-300">Monitoreo de operación de agentes de IA</p>
           </div>
+          <!-- Botón de Modo Oscuro corregido (sin onclick en línea) -->
           <button id="themeToggle" type="button" class="inline-flex items-center gap-2 rounded-lg border border-amber-300 dark:border-zinc-600 px-3 py-2 text-sm font-semibold bg-white/70 dark:bg-zinc-800 hover:bg-white dark:hover:bg-zinc-700 transition" aria-label="Alternar modo oscuro">
-            <span id="themeIcon">🌗</span>
-            <span id="themeLabel">Modo Oscuro</span>
+            <span class="dark:hidden">🌙 Modo Oscuro</span>
+            <span class="hidden dark:inline">☀️ Modo Claro</span>
           </button>
         </div>
       </header>
@@ -404,7 +407,7 @@
                   <td class="px-4 py-3">Atención Omnicanal, Clasificación de tickets</td>
                   <td class="px-4 py-3">2026-01-15</td>
                   <td class="px-4 py-3">2027-01-14</td>
-                  <td class="px-4 py-3">$72,000</td>
+                  <td class="px-4 py-3 font-bold">$72,000</td>
                   <td class="px-4 py-3 text-right">
                     <div class="relative inline-block text-left">
                       <button type="button" class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="contract-1">⋮</button>
@@ -421,7 +424,7 @@
                   <td class="px-4 py-3">Lead Scoring, Recomendación de oferta</td>
                   <td class="px-4 py-3">2026-03-01</td>
                   <td class="px-4 py-3">2026-12-31</td>
-                  <td class="px-4 py-3">$54,500</td>
+                  <td class="px-4 py-3 font-bold">$54,500</td>
                   <td class="px-4 py-3 text-right">
                     <div class="relative inline-block text-left">
                       <button type="button" class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="contract-2">⋮</button>
@@ -438,7 +441,7 @@
                   <td class="px-4 py-3">Orquestación de flujos, Alertas de SLA</td>
                   <td class="px-4 py-3">2026-02-10</td>
                   <td class="px-4 py-3">2027-02-09</td>
-                  <td class="px-4 py-3">$61,300</td>
+                  <td class="px-4 py-3 font-bold">$61,300</td>
                   <td class="px-4 py-3 text-right">
                     <div class="relative inline-block text-left">
                       <button type="button" class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="contract-3">⋮</button>
@@ -455,7 +458,7 @@
                   <td class="px-4 py-3">Análisis de riesgo, Auditoría automatizada</td>
                   <td class="px-4 py-3">2026-04-05</td>
                   <td class="px-4 py-3">2027-04-04</td>
-                  <td class="px-4 py-3">$89,900</td>
+                  <td class="px-4 py-3 font-bold">$89,900</td>
                   <td class="px-4 py-3 text-right">
                     <div class="relative inline-block text-left">
                       <button type="button" class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="contract-4">⋮</button>
@@ -717,26 +720,6 @@
     };
 
     const body = document.body;
-    const html = document.documentElement;
-    const themeToggle = document.getElementById("themeToggle");
-    const themeLabel = document.getElementById("themeLabel");
-
-    function setTheme(mode) {
-      const isDark = mode === "dark";
-      html.classList.toggle("dark", isDark);
-      themeLabel.textContent = isDark ? "Modo Claro" : "Modo Oscuro";
-      localStorage.setItem("agenthub-theme", mode);
-    }
-
-    const storedTheme = localStorage.getItem("agenthub-theme");
-    if (storedTheme) {
-      setTheme(storedTheme);
-    }
-
-    themeToggle.addEventListener("click", () => {
-      const nextMode = html.classList.contains("dark") ? "light" : "dark";
-      setTheme(nextMode);
-    });
 
     const modal = document.getElementById("globalModal");
     const modalTitle = document.getElementById("modalTitle");
@@ -912,6 +895,975 @@
     });
 
     setActiveNav("dashboard");
+
+    // === Lógica del Modo Oscuro con Persistencia ===
+    const themeToggleBtn = document.getElementById("themeToggle");
+    const htmlRoot = document.documentElement;
+
+    function applyTheme(isDark) {
+      if (isDark) {
+        htmlRoot.classList.add("dark");
+        localStorage.setItem("theme", "dark");
+      } else {
+        htmlRoot.classList.remove("dark");
+        localStorage.setItem("theme", "light");
+      }
+      if (themeToggleBtn) {
+        themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+      }
+    }
+
+    // Comprueba el caché local o la preferencia del sistema operativo del usuario
+    const savedTheme = localStorage.getItem("theme");
+    const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    
+    if (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) {
+      applyTheme(true);
+    } else {
+      applyTheme(false);
+    }
+
+    // Escucha el evento click de forma segura
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener("click", () => {
+        const isCurrentlyDark = htmlRoot.classList.contains("dark");
+        applyTheme(!isCurrentlyDark);
+      });
+    }
+  </script>
+</body>
+</html><!doctype html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentHub Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Product+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- 1. Cargar Tailwind PRIMERO -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- 2. Configurar Tailwind DESPUÉS -->
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            paper: "#f6f3ee",
+            ink: "#1f1b16",
+            ember: "#b13f24",
+            pine: "#0f5b47",
+            ocean: "#1c4f91",
+            amber: "#9a5a12"
+          },
+          boxShadow: {
+            float: "0 8px 24px -12px rgba(31,27,22,0.25)"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-white text-zinc-900 font-['Product_Sans'] dark:bg-zinc-950 dark:text-zinc-100">
+  <div class="min-h-screen md:flex">
+    <aside class="md:fixed md:inset-y-0 md:left-0 md:w-72 bg-gradient-to-b from-amber-100 via-orange-50 to-rose-100 dark:from-zinc-900 dark:via-zinc-900 dark:to-zinc-800 border-b md:border-b-0 md:border-r border-amber-200 dark:border-zinc-700 z-30">
+      <div class="px-5 py-4 border-b border-amber-200 dark:border-zinc-700">
+        <p class="text-xs uppercase tracking-[0.25em] text-amber-700 dark:text-amber-300">AgentHub</p>
+        <h1 class="text-2xl font-bold leading-tight">Panel Administración</h1>
+      </div>
+      <nav class="p-3" aria-label="Secciones del panel">
+        <ul class="space-y-1" id="sidebarNav">
+          <li><a href="#dashboard" data-nav-link class="nav-link flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold bg-white/70 dark:bg-zinc-800/80 border border-transparent">Dashboard <span class="h-2.5 w-2.5 rounded-full bg-transparent"></span></a></li>
+          <li><a href="#usuarios" data-nav-link class="nav-link flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold hover:bg-white/60 dark:hover:bg-zinc-800/70 border border-transparent">Gestión de Usuarios <span class="h-2.5 w-2.5 rounded-full bg-transparent"></span></a></li>
+          <li><a href="#agentes" data-nav-link class="nav-link flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold hover:bg-white/60 dark:hover:bg-zinc-800/70 border border-transparent">Gestión de Agentes <span class="h-2.5 w-2.5 rounded-full bg-transparent"></span></a></li>
+          <li><a href="#skills" data-nav-link class="nav-link flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold hover:bg-white/60 dark:hover:bg-zinc-800/70 border border-transparent">Skills <span class="h-2.5 w-2.5 rounded-full bg-transparent"></span></a></li>
+          <li><a href="#contratos" data-nav-link class="nav-link flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold hover:bg-white/60 dark:hover:bg-zinc-800/70 border border-transparent">Contrataciones <span class="h-2.5 w-2.5 rounded-full bg-transparent"></span></a></li>
+          <li><a href="#errores" data-nav-link class="nav-link flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold hover:bg-white/60 dark:hover:bg-zinc-800/70 border border-transparent">Log de Errores <span class="h-2.5 w-2.5 rounded-full bg-transparent"></span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="flex-1 md:ml-72">
+      <header class="sticky top-0 z-20 backdrop-blur border-b border-amber-200/70 dark:border-zinc-700/80 bg-white/80 dark:bg-zinc-950/80">
+        <div class="px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-[0.25em] text-amber-700 dark:text-amber-300">Control interno</p>
+            <p class="text-sm text-zinc-700 dark:text-zinc-300">Monitoreo de operación de agentes de IA</p>
+          </div>
+          <!-- Botón de Modo Oscuro corregido (sin onclick en línea) -->
+          <button id="themeToggle" type="button" class="inline-flex items-center gap-2 rounded-lg border border-amber-300 dark:border-zinc-600 px-3 py-2 text-sm font-semibold bg-white/70 dark:bg-zinc-800 hover:bg-white dark:hover:bg-zinc-700 transition" aria-label="Alternar modo oscuro">
+            <span class="dark:hidden">🌙 Modo Oscuro</span>
+            <span class="hidden dark:inline">☀️ Modo Claro</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+        <section id="dashboard" class="scroll-mt-24">
+          <div class="mb-4">
+            <h2 class="text-2xl font-bold">Dashboard</h2>
+            <p class="text-sm text-zinc-700 dark:text-zinc-300">Vista general de la salud operativa y financiera.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <article class="rounded-xl bg-white dark:bg-zinc-900 p-4 shadow-float border border-emerald-100 dark:border-zinc-700">
+              <p class="text-2xl">💰</p>
+              <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">Ingresos totales</p>
+              <p class="text-2xl font-extrabold text-pine">$482,900</p>
+            </article>
+            <article class="rounded-xl bg-white dark:bg-zinc-900 p-4 shadow-float border border-rose-100 dark:border-zinc-700">
+              <p class="text-2xl">📉</p>
+              <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">Pérdidas por descuentos</p>
+              <p class="text-2xl font-extrabold text-ember">$38,450</p>
+            </article>
+            <article class="rounded-xl bg-white dark:bg-zinc-900 p-4 shadow-float border border-blue-100 dark:border-zinc-700">
+              <p class="text-2xl">🤖</p>
+              <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">Agentes activos</p>
+              <p class="text-2xl font-extrabold text-ocean">63</p>
+            </article>
+            <article class="rounded-xl bg-white dark:bg-zinc-900 p-4 shadow-float border border-amber-100 dark:border-zinc-700">
+              <p class="text-2xl">⚠️</p>
+              <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">Agentes fallando</p>
+              <p class="text-2xl font-extrabold text-amber">5</p>
+            </article>
+          </div>
+          <div class="mt-4 rounded-xl border-2 border-dashed border-amber-400/80 dark:border-amber-600 p-6 bg-white/70 dark:bg-zinc-900/70">
+            <p class="text-sm font-semibold text-zinc-700 dark:text-zinc-300">Actividad semanal (gráfico simulado)</p>
+            <div class="mt-4 h-40 rounded-lg bg-gradient-to-r from-amber-200 via-orange-100 to-rose-200 dark:from-zinc-800 dark:via-zinc-700 dark:to-zinc-800"></div>
+          </div>
+        </section>
+
+        <section id="usuarios" class="scroll-mt-24">
+          <div class="mb-4">
+            <h2 class="text-2xl font-bold">Gestión de Usuarios</h2>
+            <p class="text-sm text-zinc-700 dark:text-zinc-300">Registro de cuentas corporativas y estado de suscripción.</p>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-amber-200 dark:border-zinc-700 bg-white dark:bg-zinc-900">
+            <table class="min-w-full text-sm">
+              <thead class="bg-amber-50 dark:bg-zinc-800">
+                <tr>
+                  <th scope="col" class="px-4 py-3 text-left font-semibold">Nombre</th>
+                  <th scope="col" class="px-4 py-3 text-left font-semibold">Email</th>
+                  <th scope="col" class="px-4 py-3 text-left font-semibold">Plan</th>
+                  <th scope="col" class="px-4 py-3 text-left font-semibold">Estado</th>
+                  <th scope="col" class="px-4 py-3 text-right font-semibold">Acciones</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-amber-100 dark:divide-zinc-700">
+                <tr>
+                  <td class="px-4 py-3">Laura Méndez</td>
+                  <td class="px-4 py-3">laura.mendez@novafoods.io</td>
+                  <td class="px-4 py-3">Enterprise</td>
+                  <td class="px-4 py-3"><span class="rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 px-2 py-1 text-xs font-semibold">Activo</span></td>
+                  <td class="px-4 py-3 text-right">
+                    <div class="relative inline-block text-left">
+                      <button type="button" class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="user-1">⋮</button>
+                      <div id="user-1" class="action-menu hidden absolute right-0 mt-1 w-40 rounded-md border border-amber-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                        <button class="action-item w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700" data-type="user-detail" data-id="u1">Ver detalle</button>
+                        <button class="w-full text-left px-3 py-2 hover:bg-rose-50 dark:hover:bg-rose-900/30 text-rose-700 dark:text-rose-300">Eliminar</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3">Diego Salvatierra</td>
+                  <td class="px-4 py-3">d.salvatierra@medicore.co</td>
+                  <td class="px-4 py-3">Pro</td>
+                  <td class="px-4 py-3"><span class="rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 px-2 py-1 text-xs font-semibold">Activo</span></td>
+                  <td class="px-4 py-3 text-right">
+                    <div class="relative inline-block text-left">
+                      <button type="button" class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="user-2">⋮</button>
+                      <div id="user-2" class="action-menu hidden absolute right-0 mt-1 w-40 rounded-md border border-amber-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                        <button class="action-item w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700" data-type="user-detail" data-id="u2">Ver detalle</button>
+                        <button class="w-full text-left px-3 py-2 hover:bg-rose-50 dark:hover:bg-rose-900/30 text-rose-700 dark:text-rose-300">Eliminar</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3">Camila Ortiz</td>
+                  <td class="px-4 py-3">camila.ortiz@urbansphere.mx</td>
+                  <td class="px-4 py-3">Starter</td>
+                  <td class="px-4 py-3"><span class="rounded-full bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-300 px-2 py-1 text-xs font-semibold">Pendiente</span></td>
+                  <td class="px-4 py-3 text-right">
+                    <div class="relative inline-block text-left">
+                      <button type="button" class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="user-3">⋮</button>
+                      <div id="user-3" class="action-menu hidden absolute right-0 mt-1 w-40 rounded-md border border-amber-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                        <button class="action-item w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700" data-type="user-detail" data-id="u3">Ver detalle</button>
+                        <button class="w-full text-left px-3 py-2 hover:bg-rose-50 dark:hover:bg-rose-900/30 text-rose-700 dark:text-rose-300">Eliminar</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3">Martín Pardo</td>
+                  <td class="px-4 py-3">martin.pardo@finexgroup.com</td>
+                  <td class="px-4 py-3">Enterprise</td>
+                  <td class="px-4 py-3"><span class="rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 px-2 py-1 text-xs font-semibold">Activo</span></td>
+                  <td class="px-4 py-3 text-right">
+                    <div class="relative inline-block text-left">
+                      <button type="button" class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="user-4">⋮</button>
+                      <div id="user-4" class="action-menu hidden absolute right-0 mt-1 w-40 rounded-md border border-amber-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                        <button class="action-item w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700" data-type="user-detail" data-id="u4">Ver detalle</button>
+                        <button class="w-full text-left px-3 py-2 hover:bg-rose-50 dark:hover:bg-rose-900/30 text-rose-700 dark:text-rose-300">Eliminar</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3">Alicia Ferrer</td>
+                  <td class="px-4 py-3">aferrer@globomarket.ai</td>
+                  <td class="px-4 py-3">Pro</td>
+                  <td class="px-4 py-3"><span class="rounded-full bg-zinc-200 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200 px-2 py-1 text-xs font-semibold">Suspendido</span></td>
+                  <td class="px-4 py-3 text-right">
+                    <div class="relative inline-block text-left">
+                      <button type="button" class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="user-5">⋮</button>
+                      <div id="user-5" class="action-menu hidden absolute right-0 mt-1 w-40 rounded-md border border-amber-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                        <button class="action-item w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700" data-type="user-detail" data-id="u5">Ver detalle</button>
+                        <button class="w-full text-left px-3 py-2 hover:bg-rose-50 dark:hover:bg-rose-900/30 text-rose-700 dark:text-rose-300">Eliminar</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="agentes" class="scroll-mt-24">
+          <div class="mb-4">
+            <h2 class="text-2xl font-bold">Gestión de Agentes</h2>
+            <p class="text-sm text-zinc-700 dark:text-zinc-300">Control operativo de asistentes alquilados por clientes.</p>
+          </div>
+          <div class="space-y-3">
+            <article class="rounded-xl border border-amber-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-lg font-bold">Aegis Support</h3>
+                  <p class="text-sm text-zinc-600 dark:text-zinc-300">Propietario: NovaFoods</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 px-2 py-1 text-xs font-semibold">Activo</span>
+                  <button class="accordion-toggle rounded-lg border border-amber-200 dark:border-zinc-600 px-3 py-1.5 text-sm font-semibold" data-target="skills-agent-1">Ver skills</button>
+                  <div class="relative">
+                    <button class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="agent-1">⋮</button>
+                    <div id="agent-1" class="action-menu hidden absolute right-0 mt-1 w-40 rounded-md border border-amber-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                      <button class="action-item w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700" data-type="agent-config" data-id="a1">Configurar</button>
+                      <button class="w-full text-left px-3 py-2 hover:bg-rose-50 dark:hover:bg-rose-900/30 text-rose-700 dark:text-rose-300">Eliminar</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="skills-agent-1" class="overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
+                <ul class="mt-3 grid sm:grid-cols-2 gap-2 text-sm list-disc list-inside bg-amber-50 dark:bg-zinc-800 rounded-lg p-3">
+                  <li>Atención Omnicanal</li>
+                  <li>Clasificación de tickets</li>
+                  <li>Detección de intención</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="rounded-xl border border-amber-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-lg font-bold">Orion Sales</h3>
+                  <p class="text-sm text-zinc-600 dark:text-zinc-300">Propietario: UrbanSphere</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 px-2 py-1 text-xs font-semibold">Activo</span>
+                  <button class="accordion-toggle rounded-lg border border-amber-200 dark:border-zinc-600 px-3 py-1.5 text-sm font-semibold" data-target="skills-agent-2">Ver skills</button>
+                  <div class="relative">
+                    <button class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="agent-2">⋮</button>
+                    <div id="agent-2" class="action-menu hidden absolute right-0 mt-1 w-40 rounded-md border border-amber-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                      <button class="action-item w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700" data-type="agent-config" data-id="a2">Configurar</button>
+                      <button class="w-full text-left px-3 py-2 hover:bg-rose-50 dark:hover:bg-rose-900/30 text-rose-700 dark:text-rose-300">Eliminar</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="skills-agent-2" class="overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
+                <ul class="mt-3 grid sm:grid-cols-2 gap-2 text-sm list-disc list-inside bg-amber-50 dark:bg-zinc-800 rounded-lg p-3">
+                  <li>Lead Scoring</li>
+                  <li>Seguimiento de prospectos</li>
+                  <li>Recomendación de oferta</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="rounded-xl border border-amber-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-lg font-bold">Atlas Ops</h3>
+                  <p class="text-sm text-zinc-600 dark:text-zinc-300">Propietario: MediCore</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="rounded-full bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-300 px-2 py-1 text-xs font-semibold">En observación</span>
+                  <button class="accordion-toggle rounded-lg border border-amber-200 dark:border-zinc-600 px-3 py-1.5 text-sm font-semibold" data-target="skills-agent-3">Ver skills</button>
+                  <div class="relative">
+                    <button class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="agent-3">⋮</button>
+                    <div id="agent-3" class="action-menu hidden absolute right-0 mt-1 w-40 rounded-md border border-amber-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                      <button class="action-item w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700" data-type="agent-config" data-id="a3">Configurar</button>
+                      <button class="w-full text-left px-3 py-2 hover:bg-rose-50 dark:hover:bg-rose-900/30 text-rose-700 dark:text-rose-300">Eliminar</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="skills-agent-3" class="overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
+                <ul class="mt-3 grid sm:grid-cols-2 gap-2 text-sm list-disc list-inside bg-amber-50 dark:bg-zinc-800 rounded-lg p-3">
+                  <li>Orquestación de flujos</li>
+                  <li>Alertas de SLA</li>
+                  <li>Resumen de incidencias</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="rounded-xl border border-amber-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-lg font-bold">Helios Finance</h3>
+                  <p class="text-sm text-zinc-600 dark:text-zinc-300">Propietario: Finex Group</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300 px-2 py-1 text-xs font-semibold">Fallando</span>
+                  <button class="accordion-toggle rounded-lg border border-amber-200 dark:border-zinc-600 px-3 py-1.5 text-sm font-semibold" data-target="skills-agent-4">Ver skills</button>
+                  <div class="relative">
+                    <button class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="agent-4">⋮</button>
+                    <div id="agent-4" class="action-menu hidden absolute right-0 mt-1 w-40 rounded-md border border-amber-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                      <button class="action-item w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700" data-type="agent-config" data-id="a4">Configurar</button>
+                      <button class="w-full text-left px-3 py-2 hover:bg-rose-50 dark:hover:bg-rose-900/30 text-rose-700 dark:text-rose-300">Eliminar</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="skills-agent-4" class="overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
+                <ul class="mt-3 grid sm:grid-cols-2 gap-2 text-sm list-disc list-inside bg-amber-50 dark:bg-zinc-800 rounded-lg p-3">
+                  <li>Análisis de riesgo</li>
+                  <li>Conciliación de facturas</li>
+                  <li>Auditoría automatizada</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="skills" class="scroll-mt-24">
+          <div class="mb-4">
+            <h2 class="text-2xl font-bold">Skills (Catálogo)</h2>
+            <p class="text-sm text-zinc-700 dark:text-zinc-300">Una skill es un módulo de capacidad especializada que se activa en uno o más agentes para resolver tareas concretas de negocio.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+            <article class="rounded-xl border border-amber-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-4">
+              <div class="flex justify-between items-start gap-2">
+                <h3 class="font-bold">Atención Omnicanal</h3>
+                <div class="relative">
+                  <button class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="skill-1">⋮</button>
+                  <div id="skill-1" class="action-menu hidden absolute right-0 mt-1 w-40 rounded-md border border-amber-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                    <button class="action-item w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700" data-type="skill-detail" data-id="s1">Ver detalle</button>
+                    <button class="w-full text-left px-3 py-2 hover:bg-rose-50 dark:hover:bg-rose-900/30 text-rose-700 dark:text-rose-300">Eliminar</button>
+                  </div>
+                </div>
+              </div>
+              <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">Gestiona conversaciones entrantes y salientes en chat, correo y mensajería.</p>
+              <p class="mt-3 text-xs uppercase tracking-wide text-amber-700 dark:text-amber-300">Agentes habilitados: 3</p>
+            </article>
+
+            <article class="rounded-xl border border-amber-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-4">
+              <div class="flex justify-between items-start gap-2">
+                <h3 class="font-bold">Lead Scoring</h3>
+                <div class="relative">
+                  <button class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="skill-2">⋮</button>
+                  <div id="skill-2" class="action-menu hidden absolute right-0 mt-1 w-40 rounded-md border border-amber-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                    <button class="action-item w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700" data-type="skill-detail" data-id="s2">Ver detalle</button>
+                    <button class="w-full text-left px-3 py-2 hover:bg-rose-50 dark:hover:bg-rose-900/30 text-rose-700 dark:text-rose-300">Eliminar</button>
+                  </div>
+                </div>
+              </div>
+              <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">Puntúa prospectos según comportamiento, historial de compra y señales de intención.</p>
+              <p class="mt-3 text-xs uppercase tracking-wide text-amber-700 dark:text-amber-300">Agentes habilitados: 2</p>
+            </article>
+
+            <article class="rounded-xl border border-amber-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-4">
+              <div class="flex justify-between items-start gap-2">
+                <h3 class="font-bold">Orquestación de Flujos</h3>
+                <div class="relative">
+                  <button class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="skill-3">⋮</button>
+                  <div id="skill-3" class="action-menu hidden absolute right-0 mt-1 w-40 rounded-md border border-amber-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                    <button class="action-item w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700" data-type="skill-detail" data-id="s3">Ver detalle</button>
+                    <button class="w-full text-left px-3 py-2 hover:bg-rose-50 dark:hover:bg-rose-900/30 text-rose-700 dark:text-rose-300">Eliminar</button>
+                  </div>
+                </div>
+              </div>
+              <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">Coordina tareas multiagente para procesos internos y escalado automático.</p>
+              <p class="mt-3 text-xs uppercase tracking-wide text-amber-700 dark:text-amber-300">Agentes habilitados: 1</p>
+            </article>
+
+            <article class="rounded-xl border border-amber-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-4">
+              <div class="flex justify-between items-start gap-2">
+                <h3 class="font-bold">Análisis de Riesgo</h3>
+                <div class="relative">
+                  <button class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="skill-4">⋮</button>
+                  <div id="skill-4" class="action-menu hidden absolute right-0 mt-1 w-40 rounded-md border border-amber-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                    <button class="action-item w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700" data-type="skill-detail" data-id="s4">Ver detalle</button>
+                    <button class="w-full text-left px-3 py-2 hover:bg-rose-50 dark:hover:bg-rose-900/30 text-rose-700 dark:text-rose-300">Eliminar</button>
+                  </div>
+                </div>
+              </div>
+              <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">Evalúa señales financieras y operativas para prevenir incumplimientos.</p>
+              <p class="mt-3 text-xs uppercase tracking-wide text-amber-700 dark:text-amber-300">Agentes habilitados: 2</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="contratos" class="scroll-mt-24">
+          <div class="mb-4">
+            <h2 class="text-2xl font-bold">Contrataciones de Agentes</h2>
+            <p class="text-sm text-zinc-700 dark:text-zinc-300">Resumen comercial por cliente con desglose de capacidades contratadas.</p>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-amber-200 dark:border-zinc-700 bg-white dark:bg-zinc-900">
+            <table class="min-w-full text-sm">
+              <thead class="bg-amber-50 dark:bg-zinc-800">
+                <tr>
+                  <th scope="col" class="px-4 py-3 text-left font-semibold">Cliente</th>
+                  <th scope="col" class="px-4 py-3 text-left font-semibold">Agente</th>
+                  <th scope="col" class="px-4 py-3 text-left font-semibold">Skills</th>
+                  <th scope="col" class="px-4 py-3 text-left font-semibold">Inicio</th>
+                  <th scope="col" class="px-4 py-3 text-left font-semibold">Fin</th>
+                  <th scope="col" class="px-4 py-3 text-left font-semibold">Importe</th>
+                  <th scope="col" class="px-4 py-3 text-right font-semibold">Acciones</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-amber-100 dark:divide-zinc-700">
+                <tr>
+                  <td class="px-4 py-3">NovaFoods</td>
+                  <td class="px-4 py-3">Aegis Support</td>
+                  <td class="px-4 py-3">Atención Omnicanal, Clasificación de tickets</td>
+                  <td class="px-4 py-3">2026-01-15</td>
+                  <td class="px-4 py-3">2027-01-14</td>
+                  <td class="px-4 py-3 font-bold">$72,000</td>
+                  <td class="px-4 py-3 text-right">
+                    <div class="relative inline-block text-left">
+                      <button type="button" class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="contract-1">⋮</button>
+                      <div id="contract-1" class="action-menu hidden absolute right-0 mt-1 w-40 rounded-md border border-amber-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                        <button class="action-item w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700" data-type="contract-detail" data-id="c1">Ver detalle</button>
+                        <button class="w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700">Renovar</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3">UrbanSphere</td>
+                  <td class="px-4 py-3">Orion Sales</td>
+                  <td class="px-4 py-3">Lead Scoring, Recomendación de oferta</td>
+                  <td class="px-4 py-3">2026-03-01</td>
+                  <td class="px-4 py-3">2026-12-31</td>
+                  <td class="px-4 py-3 font-bold">$54,500</td>
+                  <td class="px-4 py-3 text-right">
+                    <div class="relative inline-block text-left">
+                      <button type="button" class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="contract-2">⋮</button>
+                      <div id="contract-2" class="action-menu hidden absolute right-0 mt-1 w-40 rounded-md border border-amber-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                        <button class="action-item w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700" data-type="contract-detail" data-id="c2">Ver detalle</button>
+                        <button class="w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700">Renovar</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3">MediCore</td>
+                  <td class="px-4 py-3">Atlas Ops</td>
+                  <td class="px-4 py-3">Orquestación de flujos, Alertas de SLA</td>
+                  <td class="px-4 py-3">2026-02-10</td>
+                  <td class="px-4 py-3">2027-02-09</td>
+                  <td class="px-4 py-3 font-bold">$61,300</td>
+                  <td class="px-4 py-3 text-right">
+                    <div class="relative inline-block text-left">
+                      <button type="button" class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="contract-3">⋮</button>
+                      <div id="contract-3" class="action-menu hidden absolute right-0 mt-1 w-40 rounded-md border border-amber-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                        <button class="action-item w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700" data-type="contract-detail" data-id="c3">Ver detalle</button>
+                        <button class="w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700">Renovar</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3">Finex Group</td>
+                  <td class="px-4 py-3">Helios Finance</td>
+                  <td class="px-4 py-3">Análisis de riesgo, Auditoría automatizada</td>
+                  <td class="px-4 py-3">2026-04-05</td>
+                  <td class="px-4 py-3">2027-04-04</td>
+                  <td class="px-4 py-3 font-bold">$89,900</td>
+                  <td class="px-4 py-3 text-right">
+                    <div class="relative inline-block text-left">
+                      <button type="button" class="action-toggle rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" data-dropdown="contract-4">⋮</button>
+                      <div id="contract-4" class="action-menu hidden absolute right-0 mt-1 w-40 rounded-md border border-amber-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                        <button class="action-item w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700" data-type="contract-detail" data-id="c4">Ver detalle</button>
+                        <button class="w-full text-left px-3 py-2 hover:bg-amber-50 dark:hover:bg-zinc-700">Renovar</button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="errores" class="scroll-mt-24">
+          <div class="mb-4">
+            <h2 class="text-2xl font-bold">Log de Errores</h2>
+            <p class="text-sm text-zinc-700 dark:text-zinc-300">Bitácora de incidentes recientes reportados por los agentes.</p>
+          </div>
+          <div class="space-y-3">
+            <article class="rounded-lg border-l-4 border-rose-500 bg-zinc-100 dark:bg-zinc-900 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-1">
+                  <p class="font-mono text-xs">2026-08-27 09:12:04 UTC</p>
+                  <p class="font-semibold">Helios Finance</p>
+                  <p class="text-sm">Fallo en cálculo de ratio de riesgo por timeout con proveedor externo.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300 px-2 py-1 text-xs font-semibold">Crítico</span>
+                  <div class="relative">
+                    <button class="action-toggle rounded-md px-2 py-1 hover:bg-zinc-200 dark:hover:bg-zinc-700" data-dropdown="error-1">⋮</button>
+                    <div id="error-1" class="action-menu hidden absolute right-0 mt-1 w-48 rounded-md border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                      <button class="action-item w-full text-left px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-700" data-type="error-detail" data-id="e1">Ver detalle</button>
+                      <button class="w-full text-left px-3 py-2 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">Marcar como resuelto</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="rounded-lg border-l-4 border-amber-500 bg-zinc-100 dark:bg-zinc-900 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-1">
+                  <p class="font-mono text-xs">2026-08-27 11:48:29 UTC</p>
+                  <p class="font-semibold">Atlas Ops</p>
+                  <p class="text-sm">Cola de eventos retrasada, respuesta SLA por encima de 2.5s.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 px-2 py-1 text-xs font-semibold">Alerta</span>
+                  <div class="relative">
+                    <button class="action-toggle rounded-md px-2 py-1 hover:bg-zinc-200 dark:hover:bg-zinc-700" data-dropdown="error-2">⋮</button>
+                    <div id="error-2" class="action-menu hidden absolute right-0 mt-1 w-48 rounded-md border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                      <button class="action-item w-full text-left px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-700" data-type="error-detail" data-id="e2">Ver detalle</button>
+                      <button class="w-full text-left px-3 py-2 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">Marcar como resuelto</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="rounded-lg border-l-4 border-rose-500 bg-zinc-100 dark:bg-zinc-900 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-1">
+                  <p class="font-mono text-xs">2026-08-27 13:05:11 UTC</p>
+                  <p class="font-semibold">Aegis Support</p>
+                  <p class="text-sm">Modelo de clasificación devolvió etiqueta nula en 18 tickets.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300 px-2 py-1 text-xs font-semibold">Error</span>
+                  <div class="relative">
+                    <button class="action-toggle rounded-md px-2 py-1 hover:bg-zinc-200 dark:hover:bg-zinc-700" data-dropdown="error-3">⋮</button>
+                    <div id="error-3" class="action-menu hidden absolute right-0 mt-1 w-48 rounded-md border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                      <button class="action-item w-full text-left px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-700" data-type="error-detail" data-id="e3">Ver detalle</button>
+                      <button class="w-full text-left px-3 py-2 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">Marcar como resuelto</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="rounded-lg border-l-4 border-amber-500 bg-zinc-100 dark:bg-zinc-900 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-1">
+                  <p class="font-mono text-xs">2026-08-28 07:36:49 UTC</p>
+                  <p class="font-semibold">Orion Sales</p>
+                  <p class="text-sm">Respuesta con score incompleto en módulo de recomendación.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 px-2 py-1 text-xs font-semibold">Alerta</span>
+                  <div class="relative">
+                    <button class="action-toggle rounded-md px-2 py-1 hover:bg-zinc-200 dark:hover:bg-zinc-700" data-dropdown="error-4">⋮</button>
+                    <div id="error-4" class="action-menu hidden absolute right-0 mt-1 w-48 rounded-md border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                      <button class="action-item w-full text-left px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-700" data-type="error-detail" data-id="e4">Ver detalle</button>
+                      <button class="w-full text-left px-3 py-2 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">Marcar como resuelto</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="rounded-lg border-l-4 border-rose-500 bg-zinc-100 dark:bg-zinc-900 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-1">
+                  <p class="font-mono text-xs">2026-08-28 10:22:31 UTC</p>
+                  <p class="font-semibold">Helios Finance</p>
+                  <p class="text-sm">Desfase de zona horaria en conciliación de facturas internacionales.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300 px-2 py-1 text-xs font-semibold">Error</span>
+                  <div class="relative">
+                    <button class="action-toggle rounded-md px-2 py-1 hover:bg-zinc-200 dark:hover:bg-zinc-700" data-dropdown="error-5">⋮</button>
+                    <div id="error-5" class="action-menu hidden absolute right-0 mt-1 w-48 rounded-md border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                      <button class="action-item w-full text-left px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-700" data-type="error-detail" data-id="e5">Ver detalle</button>
+                      <button class="w-full text-left px-3 py-2 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">Marcar como resuelto</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="rounded-lg border-l-4 border-amber-500 bg-zinc-100 dark:bg-zinc-900 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-1">
+                  <p class="font-mono text-xs">2026-08-28 14:57:03 UTC</p>
+                  <p class="font-semibold">Aegis Support</p>
+                  <p class="text-sm">Tasa elevada de retries al sincronizar adjuntos con CRM.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 px-2 py-1 text-xs font-semibold">Alerta</span>
+                  <div class="relative">
+                    <button class="action-toggle rounded-md px-2 py-1 hover:bg-zinc-200 dark:hover:bg-zinc-700" data-dropdown="error-6">⋮</button>
+                    <div id="error-6" class="action-menu hidden absolute right-0 mt-1 w-48 rounded-md border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 shadow-lg z-10">
+                      <button class="action-item w-full text-left px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-700" data-type="error-detail" data-id="e6">Ver detalle</button>
+                      <button class="w-full text-left px-3 py-2 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">Marcar como resuelto</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="globalModal" class="fixed inset-0 hidden items-center justify-center p-4 z-50">
+    <div class="absolute inset-0 bg-black/55" data-modal-backdrop></div>
+    <div class="relative w-full max-w-2xl rounded-xl bg-white dark:bg-zinc-900 border border-amber-200 dark:border-zinc-700 shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-amber-200 dark:border-zinc-700">
+        <h3 id="modalTitle" class="text-lg font-bold">Detalle</h3>
+        <button id="modalClose" class="rounded-md px-2 py-1 hover:bg-amber-100 dark:hover:bg-zinc-700" aria-label="Cerrar modal">✕</button>
+      </div>
+      <div id="modalBody" class="p-5 max-h-[70vh] overflow-auto"></div>
+    </div>
+  </div>
+
+  <script>
+    const users = {
+      u1: { nombre: "Laura Méndez", email: "laura.mendez@novafoods.io", empresa: "NovaFoods", plan: "Enterprise", estado: "Activo", agentes: ["Aegis Support"] },
+      u2: { nombre: "Diego Salvatierra", email: "d.salvatierra@medicore.co", empresa: "MediCore", plan: "Pro", estado: "Activo", agentes: ["Atlas Ops"] },
+      u3: { nombre: "Camila Ortiz", email: "camila.ortiz@urbansphere.mx", empresa: "UrbanSphere", plan: "Starter", estado: "Pendiente", agentes: ["Orion Sales"] },
+      u4: { nombre: "Martín Pardo", email: "martin.pardo@finexgroup.com", empresa: "Finex Group", plan: "Enterprise", estado: "Activo", agentes: ["Helios Finance"] },
+      u5: { nombre: "Alicia Ferrer", email: "aferrer@globomarket.ai", empresa: "GloboMarket", plan: "Pro", estado: "Suspendido", agentes: [] }
+    };
+
+    const agentConfigs = {
+      a1: { nombre: "Aegis Support", prompt: "Eres Aegis Support. Atiende tickets de soporte B2B con tono profesional, identifica urgencia y propone pasos claros de resolución." },
+      a2: { nombre: "Orion Sales", prompt: "Eres Orion Sales. Priorizas leads por probabilidad de cierre, sugieres siguiente mejor acción y personalizas argumentos comerciales." },
+      a3: { nombre: "Atlas Ops", prompt: "Eres Atlas Ops. Monitorea SLAs, agrupa incidentes y activa escalaciones automáticas cuando detectes riesgo de incumplimiento." },
+      a4: { nombre: "Helios Finance", prompt: "Eres Helios Finance. Analiza riesgo financiero, valida conciliaciones y reporta anomalías con evidencia cuantitativa." }
+    };
+
+    const skills = {
+      s1: { nombre: "Atención Omnicanal", detalle: "Centraliza conversaciones en múltiples canales, aplica reglas de enrutamiento y conserva contexto histórico por cliente." },
+      s2: { nombre: "Lead Scoring", detalle: "Calcula puntuaciones dinámicas combinando intención, tamaño de cuenta, actividad reciente y señales de conversión." },
+      s3: { nombre: "Orquestación de Flujos", detalle: "Conecta tareas interdepartamentales, dispara automatizaciones y asegura trazabilidad extremo a extremo." },
+      s4: { nombre: "Análisis de Riesgo", detalle: "Evalúa indicadores financieros y operativos para alertar sobre eventos con impacto potencial en caja o cumplimiento." }
+    };
+
+    const contracts = {
+      c1: {
+        cliente: "NovaFoods",
+        agente: "Aegis Support",
+        inicio: "2026-01-15",
+        fin: "2027-01-14",
+        total: "$72,000",
+        desglose: [
+          { skill: "Atención Omnicanal", precio: "$42,000" },
+          { skill: "Clasificación de tickets", precio: "$30,000" }
+        ]
+      },
+      c2: {
+        cliente: "UrbanSphere",
+        agente: "Orion Sales",
+        inicio: "2026-03-01",
+        fin: "2026-12-31",
+        total: "$54,500",
+        desglose: [
+          { skill: "Lead Scoring", precio: "$29,500" },
+          { skill: "Recomendación de oferta", precio: "$25,000" }
+        ]
+      },
+      c3: {
+        cliente: "MediCore",
+        agente: "Atlas Ops",
+        inicio: "2026-02-10",
+        fin: "2027-02-09",
+        total: "$61,300",
+        desglose: [
+          { skill: "Orquestación de flujos", precio: "$34,300" },
+          { skill: "Alertas de SLA", precio: "$27,000" }
+        ]
+      },
+      c4: {
+        cliente: "Finex Group",
+        agente: "Helios Finance",
+        inicio: "2026-04-05",
+        fin: "2027-04-04",
+        total: "$89,900",
+        desglose: [
+          { skill: "Análisis de riesgo", precio: "$48,900" },
+          { skill: "Auditoría automatizada", precio: "$41,000" }
+        ]
+      }
+    };
+
+    const errors = {
+      e1: {
+        agente: "Helios Finance",
+        timestamp: "2026-08-27 09:12:04 UTC",
+        traza: "TimeoutError: provider.riskScore() exceeded 5000ms\n at risk-engine.ts:219\n at scheduler.ts:88\n requestId=hf-4471"
+      },
+      e2: {
+        agente: "Atlas Ops",
+        timestamp: "2026-08-27 11:48:29 UTC",
+        traza: "QueueLagWarning: event backlog above threshold\n lag=15342ms, sla=2500ms\n at ops-monitor.ts:142"
+      },
+      e3: {
+        agente: "Aegis Support",
+        timestamp: "2026-08-27 13:05:11 UTC",
+        traza: "ClassificationError: null label returned\n at support-classifier.ts:97\n batch=ticket-aug27-13h"
+      },
+      e4: {
+        agente: "Orion Sales",
+        timestamp: "2026-08-28 07:36:49 UTC",
+        traza: "RecommendationWarning: incomplete lead score payload\n missing=firmographics\n at sales-reco.ts:311"
+      },
+      e5: {
+        agente: "Helios Finance",
+        timestamp: "2026-08-28 10:22:31 UTC",
+        traza: "TimezoneMismatch: invoice settlement date shifted\n expected=UTC, got=America/Bogota\n at finance-recon.ts:206"
+      },
+      e6: {
+        agente: "Aegis Support",
+        timestamp: "2026-08-28 14:57:03 UTC",
+        traza: "RetrySpike: CRM attachment sync retries > baseline\n retries=49 in 3m\n at sync-worker.ts:58"
+      }
+    };
+
+    const body = document.body;
+
+    const modal = document.getElementById("globalModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalClose = document.getElementById("modalClose");
+
+    function openModal(title, contentHTML) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = contentHTML;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      body.classList.add("overflow-hidden");
+    }
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      body.classList.remove("overflow-hidden");
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => {
+      if (event.target.hasAttribute("data-modal-backdrop")) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeModal();
+        closeAllMenus();
+      }
+    });
+
+    function closeAllMenus() {
+      document.querySelectorAll(".action-menu").forEach((menu) => menu.classList.add("hidden"));
+    }
+
+    document.querySelectorAll(".action-toggle").forEach((button) => {
+      button.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const target = document.getElementById(button.dataset.dropdown);
+        const isHidden = target.classList.contains("hidden");
+        closeAllMenus();
+        if (isHidden) {
+          target.classList.remove("hidden");
+        }
+      });
+    });
+
+    document.addEventListener("click", () => {
+      closeAllMenus();
+    });
+
+    document.querySelectorAll(".action-item").forEach((button) => {
+      button.addEventListener("click", (event) => {
+        const { type, id } = event.currentTarget.dataset;
+
+        if (type === "user-detail") {
+          const u = users[id];
+          openModal(
+            "Detalle de Usuario",
+            `<div class="space-y-3 text-sm">
+              <p><span class="font-semibold">Nombre:</span> ${u.nombre}</p>
+              <p><span class="font-semibold">Email:</span> ${u.email}</p>
+              <p><span class="font-semibold">Empresa:</span> ${u.empresa}</p>
+              <p><span class="font-semibold">Plan:</span> ${u.plan}</p>
+              <p><span class="font-semibold">Estado:</span> ${u.estado}</p>
+              <p><span class="font-semibold">Agentes asignados:</span> ${u.agentes.length ? u.agentes.join(", ") : "Ninguno"}</p>
+            </div>`
+          );
+        }
+
+        if (type === "agent-config") {
+          const a = agentConfigs[id];
+          openModal(
+            `Configurar ${a.nombre}`,
+            `<label for="agentPrompt" class="block text-sm font-semibold mb-2">Prompt de sistema</label>
+            <textarea id="agentPrompt" class="w-full rounded-lg border border-amber-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 p-3 text-sm h-56 focus:outline-none focus:ring-2 focus:ring-amber-400">${a.prompt}</textarea>`
+          );
+        }
+
+        if (type === "skill-detail") {
+          const s = skills[id];
+          openModal(
+            `Detalle de Skill: ${s.nombre}`,
+            `<div class="space-y-3 text-sm">
+              <p>${s.detalle}</p>
+              <p class="text-zinc-600 dark:text-zinc-300">Esta capacidad puede activarse en múltiples agentes y combinarse con otras para construir flujos especializados.</p>
+            </div>`
+          );
+        }
+
+        if (type === "contract-detail") {
+          const c = contracts[id];
+          const rows = c.desglose
+            .map((item) => `<tr><td class="px-3 py-2 border-b border-amber-100 dark:border-zinc-700">${item.skill}</td><td class="px-3 py-2 border-b border-amber-100 dark:border-zinc-700">${item.precio}</td></tr>`)
+            .join("");
+
+          openModal(
+            `Contrato - ${c.cliente}`,
+            `<div class="space-y-3 text-sm">
+              <p><span class="font-semibold">Cliente:</span> ${c.cliente}</p>
+              <p><span class="font-semibold">Agente:</span> ${c.agente}</p>
+              <p><span class="font-semibold">Inicio:</span> ${c.inicio}</p>
+              <p><span class="font-semibold">Fin:</span> ${c.fin}</p>
+              <p><span class="font-semibold">Importe total:</span> ${c.total}</p>
+              <div class="rounded-lg border border-amber-200 dark:border-zinc-700 overflow-hidden">
+                <table class="min-w-full text-sm">
+                  <thead class="bg-amber-50 dark:bg-zinc-800"><tr><th class="px-3 py-2 text-left">Skill</th><th class="px-3 py-2 text-left">Precio</th></tr></thead>
+                  <tbody>${rows}</tbody>
+                </table>
+              </div>
+            </div>`
+          );
+        }
+
+        if (type === "error-detail") {
+          const e = errors[id];
+          openModal(
+            `Traza de Error - ${e.agente}`,
+            `<div class="space-y-3 text-sm">
+              <p><span class="font-semibold">Timestamp:</span> ${e.timestamp}</p>
+              <pre class="rounded-lg bg-zinc-100 dark:bg-zinc-800 p-3 text-xs font-mono whitespace-pre-wrap">${e.traza}</pre>
+            </div>`
+          );
+        }
+
+        closeAllMenus();
+      });
+    });
+
+    document.querySelectorAll(".accordion-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const panel = document.getElementById(button.dataset.target);
+        const isOpen = panel.classList.contains("max-h-[320px]");
+        panel.classList.toggle("max-h-0", isOpen);
+        panel.classList.toggle("max-h-[320px]", !isOpen);
+        button.textContent = isOpen ? "Ver skills" : "Ocultar skills";
+      });
+    });
+
+    const navLinks = document.querySelectorAll("[data-nav-link]");
+    const sectionIds = ["dashboard", "usuarios", "agentes", "skills", "contratos", "errores"];
+
+    function setActiveNav(id) {
+      navLinks.forEach((link) => {
+        const isActive = link.getAttribute("href") === `#${id}`;
+        link.classList.toggle("bg-white", isActive);
+        link.classList.toggle("dark:bg-zinc-800", isActive);
+        link.classList.toggle("border-amber-300", isActive);
+        link.classList.toggle("dark:border-zinc-500", isActive);
+        const dot = link.querySelector("span");
+        dot.classList.toggle("bg-amber-500", isActive);
+        dot.classList.toggle("bg-transparent", !isActive);
+      });
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveNav(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+
+    sectionIds.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+
+    setActiveNav("dashboard");
+
+    // === Lógica del Modo Oscuro con Persistencia ===
+    const themeToggleBtn = document.getElementById("themeToggle");
+    const htmlRoot = document.documentElement;
+
+    function applyTheme(isDark) {
+      if (isDark) {
+        htmlRoot.classList.add("dark");
+        localStorage.setItem("theme", "dark");
+      } else {
+        htmlRoot.classList.remove("dark");
+        localStorage.setItem("theme", "light");
+      }
+      if (themeToggleBtn) {
+        themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+      }
+    }
+
+    // Comprueba el caché local o la preferencia del sistema operativo del usuario
+    const savedTheme = localStorage.getItem("theme");
+    const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    
+    if (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) {
+      applyTheme(true);
+    } else {
+      applyTheme(false);
+    }
+
+    // Escucha el evento click de forma segura
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener("click", () => {
+        const isCurrentlyDark = htmlRoot.classList.contains("dark");
+        applyTheme(!isCurrentlyDark);
+      });
+    }
   </script>
 </body>
 </html>
